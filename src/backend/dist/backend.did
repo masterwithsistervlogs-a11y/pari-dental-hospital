@@ -1,0 +1,27 @@
+type Timestamp = int;
+type BookingResult = 
+ variant {
+   err: text;
+   ok: AppointmentId;
+ };
+type AppointmentRequest = 
+ record {
+   fullName: text;
+   phone: text;
+   preferredDate: text;
+   treatmentType: text;
+ };
+type AppointmentId = nat;
+type Appointment = 
+ record {
+   createdAt: Timestamp;
+   fullName: text;
+   id: AppointmentId;
+   phone: text;
+   preferredDate: text;
+   treatmentType: text;
+ };
+service : {
+  bookAppointment: (req: AppointmentRequest) -> (BookingResult);
+  getAppointments: () -> (vec Appointment) query;
+}

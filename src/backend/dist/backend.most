@@ -1,0 +1,24 @@
+// Version: 1.0.0
+type AppointmentId__629999472 = AppointmentId__729317175;
+type AppointmentId__729317175 = Nat;
+type Appointment__77617247 =
+  {
+    createdAt : Timestamp__177202075;
+    fullName : Text;
+    id : AppointmentId__629999472;
+    phone : Text;
+    preferredDate : Text;
+    treatmentType : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Timestamp__177202075 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+actor {
+  stable appointments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Appointment__77617247]];
+      var elementIndex : Nat__490723111
+    }
+};
